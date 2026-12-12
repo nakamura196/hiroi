@@ -1,0 +1,44 @@
+---
+// "Mark it, describe it, publish it": one page of the Kunshujo scrapbook (vol. 19, image 72), its 11 annotations,
+// and what one of them becomes. Coordinates are the real ones; the full image is 7293 x 5479 px.
+import { Image } from "astro:assets";
+import page from "../assets/page.jpg";
+import crop from "../assets/crop.jpg";
+interface Props { lang?: "ja" | "en" }
+const ja = (Astro.props.lang ?? "en") === "ja";
+const W = 7293, H = 5479;
+const boxes = ["3878,484,770,1567", "5428,490,1213,2449", "4640,506,848,2855", "1107,699,2307,1791", "4075,2039,548,692", "4081,2761,540,648",
+  "5502,2912,1263,2009", "4264,3447,656,1130", "4948,3455,566,1494", "3840,3463,569,988", "3898,4474,369,469"].map((b) => b.split(",").map(Number));
+const on = 4;
+const t = ja
+  ? { image: "画像", mark: "11 件の注記", record: "注記 1 件", site: "公開されるサイト", pages: ["資料のページ", "検索の結果", "人物のページ", "場所のページ"],
+      rows: [["題名", "凮月堂"], ["範囲", "4075,2039,548,692"], ["人物", "米津松造"], ["場所", "東京、東日本橋"]],
+      label: "1 枚の紙面にある 11 件の注記に枠を付け、そのうちの「凮月堂」の注記が、資料・検索・人物・場所のページになるまでの図。" }
+  : { image: "Image", mark: "11 annotations", record: "One annotation", site: "Published site", pages: ["Item page", "Search results", "Person page", "Place page"],
+      rows: [["title", "凮月堂"], ["region", "4075,2039,548,692"], ["person", "米津松造"], ["place", "東京, 東日本橋"]],
+      label: "Eleven regions are marked on one scanned page; the annotation for one of them, 凮月堂, becomes an item page, a search result, a person page and a place page." };
+const names = ["凮月堂", "凮月堂", "米津松造", "東京"];
+---
+
+<div class="hf" role="img" aria-label={t.label}>
+  <div class="hf-card">
+    <div class="lp-sheet-name"><span class="lp-dot"></span>{t.image} ・ {t.mark}</div>
+    <div class="hf-page">
+      <Image src={page} alt="" widths={[450, 900]} sizes="(min-width: 64rem) 28rem, 92vw" />
+      {boxes.map(([x, y, w, h], i) => (
+        <span class:list={["hf-box", i === on && "hf-on"]} style={`left:${(x / W) * 100}%;top:${(y / H) * 100}%;width:${(w / W) * 100}%;height:${(h / H) * 100}%`}></span>
+      ))}
+    </div>
+  </div>
+  <div class="hf-arrow" aria-hidden="true">→</div>
+  <div class="hf-card hf-rec">
+    <div class="lp-sheet-name"><span class="lp-dot"></span>{t.record}</div>
+    <Image src={crop} alt="" width={200} />
+    <dl>{t.rows.map(([k, v]) => <div><dt>{k}</dt><dd lang="ja">{v}</dd></div>)}</dl>
+  </div>
+  <div class="hf-arrow" aria-hidden="true">→</div>
+  <div class="hf-card">
+    <div class="lp-sheet-name"><span class="lp-dot lp-dot-site"></span>{t.site}</div>
+    <ul>{t.pages.map((p, i) => <li><span class="lp-badge">{p}</span><span lang="ja">{names[i]}</span></li>)}</ul>
+  </div>
+</div>

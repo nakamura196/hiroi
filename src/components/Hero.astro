@@ -1,0 +1,37 @@
+---
+// Landing hero: copy and actions on the left, screenshots of the first site on the right.
+// Replaces Starlight's default Hero. Text comes from the page's `hero` frontmatter.
+import { Image } from "astro:assets";
+import home from "../assets/home.jpg";
+import detail from "../assets/detail.jpg";
+import search from "../assets/search.jpg";
+import Btn from "./Btn.astro";
+
+const route = Astro.locals.starlightRoute;
+const data = route.entry.data;
+const ja = route.lang === "ja";
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+const alt = ja
+  ? "Hiroi で作った『捃拾帖』のサイトのトップページ。検索欄と、検索・地図などへの入口が並ぶ。"
+  : "Home page of the Kunshujo site made with Hiroi, with a search box and links to search, map and more.";
+const eyebrow = ja ? "Hiroi（拾い）― 画像の注記を公開する静的サイト" : "Hiroi (拾い, “picking up”) — static sites for annotated images";
+---
+
+<div class="lp-hero">
+  <div class="lp-hero-copy">
+    <p class="lp-eyebrow">{eyebrow}</p>
+    <h1 id="_top" data-page-title set:html={title} />
+    {tagline && <p class="lp-tagline" set:html={tagline} />}
+    <div class="lp-actions">
+      {actions.map(({ link, text, variant }) => <Btn href={link} ghost={variant === "secondary"}>{text}</Btn>)}
+    </div>
+  </div>
+  <div class="lp-stack">
+    <figure class="lp-win lp-win-3"><Image src={search} alt="" widths={[640, 960]} sizes="(min-width: 64rem) 30rem, 80vw" loading="eager" /></figure>
+    <figure class="lp-win lp-win-2"><Image src={detail} alt="" widths={[640, 960]} sizes="(min-width: 64rem) 30rem, 80vw" loading="eager" /></figure>
+    <figure class="lp-win lp-win-1">
+      <div class="lp-win-bar"><i></i><i></i><i></i><span>kunshujo-i-next/</span></div>
+      <Image src={home} alt={alt} widths={[640, 960, 1280]} sizes="(min-width: 64rem) 34rem, 90vw" loading="eager" fetchpriority="high" />
+    </figure>
+  </div>
+</div>

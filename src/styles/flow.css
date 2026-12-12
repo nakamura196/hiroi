@@ -1,0 +1,22 @@
+/* Image → annotation → pages (Flow.astro) */
+.hf { display: grid; gap: 1rem; align-items: center; margin-top: 2.5rem !important; }
+@media (min-width: 64rem) { .hf { grid-template-columns: minmax(0, 1.9fr) auto minmax(0, 1fr) auto minmax(0, 1.1fr); } }
+.sl-markdown-content .hf * { margin: 0; }
+.hf-card { background: var(--lp-card); border: 1px solid var(--lp-line); border-radius: 0.9rem; box-shadow: var(--lp-shadow); overflow: hidden; }
+.hf-page { position: relative; }
+.hf-page img { display: block; width: 100%; height: auto; }
+.hf-box { position: absolute; border: 2px solid rgb(26 111 160 / 75%); }
+.hf-on { border: 3px solid #d0342c; background: rgb(208 52 44 / 12%); }
+.hf-arrow { text-align: center; font-size: 1.5rem; color: var(--lp-gold); }
+@media (max-width: 63.99rem) { .hf-arrow { transform: rotate(90deg); } }
+.hf-rec img { display: block; width: 7rem; height: auto; margin: 1rem auto 0.25rem !important; border: 3px solid #d0342c; }
+.hf dl { padding: 0.75rem 1rem 1rem; font-size: 0.8rem; }
+.hf dl div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); padding: 0.3rem 0; border-top: 1px solid var(--lp-line); }
+.hf dt { color: var(--lp-ink-2); font-weight: 400; }
+.hf dd { color: var(--lp-ink); overflow-wrap: anywhere; }
+.hf ul { list-style: none; padding: 0.75rem 1rem 1rem; }
+.hf li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; padding: 0.6rem 0; font-size: 0.85rem; color: var(--lp-ink); }
+.hf li + li { border-top: 1px solid var(--lp-line); }
+.lp-credit { margin-top: 1rem; font-size: var(--sl-text-xs); }
+/* four numbers, two or four per row */
+@media (max-width: 39.99rem) { .sl-markdown-content .lp-stats { grid-template-columns: 1fr 1fr; } }

@@ -1,0 +1,59 @@
+---
+title: Hiroi
+description: Hiroi turns annotations on IIIF images into a searchable static site.
+template: splash
+tableOfContents: false
+hero:
+  title: Pick up what is in the images, and publish it.
+  tagline: From annotations on regions of IIIF images, Hiroi builds a site you can search and browse by person or place. Publishing needs only static hosting, with no server and no database.
+  actions:
+    - text: See the first site
+      link: https://utda.github.io/kunshujo-i-next/en/
+    - text: Project status
+      link: /about/
+      variant: secondary
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Section from "../../components/Section.astro";
+import Flow from "../../components/Flow.astro";
+import Feature from "../../components/Feature.astro";
+import Shot from "../../components/Shot.astro";
+import detail from "../../assets/detail.jpg";
+import search from "../../assets/search.jpg";
+
+<Section label="How it works" title="One marked region becomes one page." lead="This is a page of <em>Kunshujo</em>, a Meiji-era scrapbook, with eleven annotated regions. Give each region a title, people and places, and the build turns it into an item page, a search entry, and person and place pages.">
+  <Flow lang="en" />
+  <p class="lp-credit">Image: <em>Kunshujo</em>, vol. 19 (The University of Tokyo General Library). Annotations: CC0.</p>
+</Section>
+
+<div class="lp-stats">
+  <p class="lp-stat"><strong>33,963</strong><span>annotations in the first site</span></p>
+  <p class="lp-stat"><strong>1,765</strong><span>pages for people, organizations, places and more</span></p>
+  <p class="lp-stat"><strong>2</strong><span>interface languages (Japanese, English)</span></p>
+  <p class="lp-stat"><strong>0</strong><span>servers needed to publish</span></p>
+</div>
+
+<Section label="Features" title="Search it, follow it, keep it.">
+  <div class="lp-features">
+    <Feature icon="search" title="Japanese search">Matches text without relying on word boundaries, with filters for people, places, periods and more. Search runs entirely in the browser.</Feature>
+    <Feature icon="image" title="Regions in context">Each annotation opens zoomed in on its source page, next to the other annotations from the same volume.</Feature>
+    <Feature icon="link" title="People and places">Every person, organization and place gets a page listing the related items.</Feature>
+    <Feature icon="map" title="Map">Items whose places have coordinates are shown on a map.</Feature>
+    <Feature icon="harvest" title="Data you can take away">IIIF, CSV and GeoJSON files are exported with the site, for use in other viewers and analyses.</Feature>
+    <Feature icon="page" title="Built to last">Each annotation can have a page that reads without JavaScript, and URLs of an earlier site can be carried over.</Feature>
+  </div>
+</Section>
+
+<Section label="First site" title="See it with Kunshujo." lead="The extended digital exhibition of <em>Kunshujo</em>, held by the University of Tokyo General Library, is being rebuilt with Hiroi. What you see now is a review version.">
+  <div class="lp-shots">
+    <Shot src={detail} path="kunshujo-i-next/en/annotation/view/" alt="Detail screen for 凮月堂 (Japanese interface): the region enlarged on the left, a list of annotations from the same volume on the right." caption="An item: where it sits on the page, and the other annotations in the volume." />
+    <Shot src={search} path="kunshujo-i-next/en/annotation/" alt="Search results for 鉄道 (railway): 404 items, with filters for people, organizations, places and more (Japanese interface)." caption="Results for 鉄道 (railway), with filters for people, places and more." />
+  </div>
+</Section>
+
+<Section tone="paper" label="Related tools" title="Pick up, lay over, look closely." lead="<a href='https://kasane.ldas.jp/en/'>Kasane</a> is a viewer for overlaying and comparing IIIF images. <a href='https://nakamura196.github.io/archives-lite/'>archives-lite</a> builds static sites for archival finding aids." />
+
+<Aside type="caution" title="Project status">
+Hiroi is under development. The source code is not public yet; we are preparing its release.
+</Aside>
